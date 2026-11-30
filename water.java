@@ -1,4 +1,4 @@
-public class java{
+public class water{
     	int[][] map = {
 			{100, 99, 200, 200, 200, 200, 200, 200, 200, 200}, 
 			{200, 98, 200, 200, 200, 200, 200, 200, 200, 200},
@@ -12,5 +12,24 @@ public class java{
 			{200, 98, 200, 200, 200, 200, 200, 200, 200, 76}		
 	};
 
-    public boolean canFlowOff()
+    public boolean canFlowOff(int row, int col){
+		if()
+		if(row>9||row<0||col>10||col<0){
+			return true;
+		}
+		if(map[(row+1)][col]<map[row][col]){
+			return canFlowOff(row+1,col);
+		}
+		if(map[(row-1)][col]<map[row][col]){
+			return canFlowOff(row-1, col);
+		}
+		if(map[row][col+1]<map[row][col]){
+			return canFlowOff(row,col+1);
+		}
+		if(map[row][col-1]<map[row][col]){
+			return canFlowOff(row,col-1);
+		}
+		return false;
+
+	}
 }
