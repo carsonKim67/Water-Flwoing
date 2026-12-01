@@ -12,22 +12,24 @@ public class water{
 			{200, 98, 200, 200, 200, 200, 200, 200, 200, 76}		
 	};
 
-    public boolean canFlowOff(int row, int col){
-		if()
-		if(row>9||row<0||col>10||col<0){
+	public void main(String[] args) {
+		canFlowOff(map,5,6);
+	}
+    public boolean canFlowOff(int[][] map, int row, int col){
+		if(row==map.length-1||row==0||col==map[0].length-1||col==0){
 			return true;
 		}
 		if(map[(row+1)][col]<map[row][col]){
-			return canFlowOff(row+1,col);
+			return canFlowOff(map,row+1,col);
 		}
 		if(map[(row-1)][col]<map[row][col]){
-			return canFlowOff(row-1, col);
+			return canFlowOff(map,row-1, col);
 		}
 		if(map[row][col+1]<map[row][col]){
-			return canFlowOff(row,col+1);
+			return canFlowOff(map,row,col+1);
 		}
 		if(map[row][col-1]<map[row][col]){
-			return canFlowOff(row,col-1);
+			return canFlowOff(map,row,col-1);
 		}
 		return false;
 
