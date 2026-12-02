@@ -13,23 +13,31 @@ public class water{
 	};
 
 	public void main(String[] args) {
-		canFlowOff(map,5,6);
+		System.out.print(canFlowOff(map,5,6));
 	}
     public boolean canFlowOff(int[][] map, int row, int col){
 		if(row==map.length-1||row==0||col==map[0].length-1||col==0){
 			return true;
 		}
 		if(map[(row+1)][col]<map[row][col]){
-			return canFlowOff(map,row+1,col);
+			 if(canFlowOff(map,row+1,col)){
+				return true;
+			 }
 		}
 		if(map[(row-1)][col]<map[row][col]){
-			return canFlowOff(map,row-1, col);
+			 if(canFlowOff(map,row-1, col)){
+				return true;
+			 }
 		}
 		if(map[row][col+1]<map[row][col]){
-			return canFlowOff(map,row,col+1);
+			 if(canFlowOff(map,row, col+1)){
+				return true;
+			 }
 		}
 		if(map[row][col-1]<map[row][col]){
-			return canFlowOff(map,row,col-1);
+			 if(canFlowOff(map,row, col-1)){
+				return true;
+			 }
 		}
 		return false;
 
